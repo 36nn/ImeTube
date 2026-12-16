@@ -414,3 +414,9 @@ CREATE POLICY "media_delete_own_folder" ON storage.objects
     bucket_id = 'media' AND
     (storage.foldername(name))[2] = (select auth.uid())::text
   );
+
+-- Explicit Data API role grants (enforced by RLS above)
+GRANT USAGE ON SCHEMA public TO anon, authenticated;
+GRANT SELECT ON public.profiles, public.videos, public.video_chapters, public.subscriptions, public.comments TO anon, authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.profiles, public.videos, public.video_chapters, public.video_reactions, public.subscriptions, public.comments, public.comment_likes, public.watch_history, public.feed_filters TO authenticated;
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO authenticated;
